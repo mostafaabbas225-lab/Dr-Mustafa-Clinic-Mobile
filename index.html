@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#17243A">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Clinic">
+<meta name="robots" content="noindex, nofollow">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self' https://script.google.com https://script.googleusercontent.com http://127.0.0.1:*; media-src 'self' blob:; manifest-src 'self'; worker-src 'self'">
+<title>Dr. Mustafa Clinic</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="assets/icon-192.png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+<div id="gate"></div>
+<div id="shell" hidden>
+  <header class="topbar">
+    <button id="back" class="iconbtn" aria-label="Back" hidden>‹</button>
+    <div id="title">Clinic</div>
+    <button id="syncdot" class="syncdot off">☁</button>
+  </header>
+  <main id="view"></main>
+  <nav class="tabbar">
+    <a href="#/home" data-tab="home"><span>🏠</span>Home</a>
+    <a href="#/patients" data-tab="patients"><span>👩</span>Patients</a>
+    <a href="#/patient-edit/new" data-tab="patient-edit"><span>＋</span>New</a>
+    <a href="#/more" data-tab="more"><span>☰</span>More</a>
+  </nav>
+</div>
+<div id="print"></div>
+<script src="vendor/jsQR.js"></script>
+<script type="module" src="js/app.js"></script>
+</body>
+</html>
