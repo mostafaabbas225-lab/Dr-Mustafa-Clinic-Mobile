@@ -32,6 +32,7 @@ export const TABLES = {
     label: 'Antenatal visit', parent: ['pregnancy_id', 'pregnancies'],
     fields: [['visit_date', 'Visit date', 'date'], ['bp_systolic', 'BP systolic', 'int'], ['bp_diastolic', 'BP diastolic', 'int'],
       ['weight', 'Weight (kg)', 'num'], ['fundal_height', 'Fundal height (cm)', 'text'], ['fetal_heart_rate', 'Fetal heart rate', 'text'],
+      ['estimated_fetal_weight', 'Estimated fetal weight — EFW (g)', 'int'],
       ['presentation', 'Presentation', 'select', ['', 'Cephalic', 'Breech', 'Transverse', 'Oblique', 'Not assessed']],
       ['complaints', 'Complaints', 'area'], ['investigations', 'Investigations', 'area'], ['ultrasound', 'Ultrasound findings', 'area'],
       ['medications', 'Medications', 'area'], ['assessment', 'Assessment', 'area'], ['plan', 'Plan', 'area'],

@@ -1,5 +1,5 @@
 // Offline cache for the app shell. Patient data is never cached here (it lives encrypted in IndexedDB).
-const VERSION = 'clinic-mobile-3.0.0';
+const VERSION = 'clinic-mobile-3.0.1';
 const SHELL = ['./', 'index.html', 'manifest.webmanifest', 'css/app.css', 'js/app.js', 'js/clinical.js', 'js/rx.js',
   'js/schema.js', 'js/store.js', 'js/sync.js', 'js/crypto.js', 'js/ui.js', 'vendor/jsQR.js',
   'assets/clinic-logo.jpg', 'assets/icon-192.png', 'assets/icon-512.png', 'assets/apple-touch-icon.png'];

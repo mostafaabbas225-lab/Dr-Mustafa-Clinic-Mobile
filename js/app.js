@@ -7,7 +7,7 @@ import { syncNow, syncSoon, startAutoSync, stopAutoSync, status as syncStatus } 
 import { wrapKey, unwrapKey, randomHex } from './crypto.js';
 import { esc, nz, $, $$, toast, sheet, confirmSheet, alertSheet, formHtml, collect, chip, printDoc, kvTable } from './ui.js';
 
-export const APP_VERSION = '3.0.0';
+export const APP_VERSION = '3.0.1';
 const view = $('#view');
 const titleEl = $('#title');
 const IDLE_LOCK_MS = 5 * 60 * 1000;
@@ -390,7 +390,7 @@ function pregnancyPage(gu) {
     <h2 class="sec">Antenatal visits (${vis.length})</h2>
     <div class="list">${vis.map((v) => { const [s, d] = v.bp_systolic ? [v.bp_systolic, v.bp_diastolic] : C.parseBp(v.bp); const cat = C.bpCategory(s, d);
       return `<a class="row" href="#/visit/${v.uuid}"><div><b>${esc(v.visit_date || '')} · ${esc(v.gestational_age || '')}</b>
-      <small><span class="${cat ? 'bad' : ''}">BP ${esc(s ? `${s}/${d}` : '—')}</span>${v.weight ? ` · ${esc(v.weight)} kg` : ''}${v.assessment ? ' · ' + esc(String(v.assessment).slice(0, 60)) : ''}${v.next_visit ? ` · next ${esc(v.next_visit)}` : ''}</small></div><span class="chev">›</span></a>`; }).join('') || '<p class="muted">No visits yet.</p>'}</div>
+      <small><span class="${cat ? 'bad' : ''}">BP ${esc(s ? `${s}/${d}` : '—')}</span>${v.weight ? ` · ${esc(v.weight)} kg` : ''}${v.estimated_fetal_weight ? ` · EFW ${esc(v.estimated_fetal_weight)} g` : ''}${v.assessment ? ' · ' + esc(String(v.assessment).slice(0, 60)) : ''}${v.next_visit ? ` · next ${esc(v.next_visit)}` : ''}</small></div><span class="chev">›</span></a>`; }).join('') || '<p class="muted">No visits yet.</p>'}</div>
     <h2 class="sec">Delivery</h2>
     ${del ? `<div class="card">${kvTable([['Date', del.delivery_datetime], ['Mode', del.mode], ['Indication', del.indication], ['GA', del.gestational_age],
       ['Babies', del.number_of_babies || 1], ['Birth weight (g)', del.birth_weight], ['Apgar', `${nz(del.apgar_1)} / ${nz(del.apgar_5)}`],
@@ -409,7 +409,7 @@ function visitView(vu) {
   const g = DB.get('pregnancies', v.pregnancy_id) || {};
   setTitle(`Visit ${v.visit_date || ''}`, true);
   const pairs = [['Visit date', v.visit_date], ['Gestational age', v.gestational_age], ['Blood pressure', v.bp], ['Weight (kg)', v.weight],
-    ['Fundal height', v.fundal_height], ['Fetal heart rate', v.fetal_heart_rate], ['Presentation', v.presentation], ['Complaints', v.complaints],
+    ['Fundal height', v.fundal_height], ['Fetal heart rate', v.fetal_heart_rate], ['Estimated fetal weight (g)', v.estimated_fetal_weight], ['Presentation', v.presentation], ['Complaints', v.complaints],
     ['Investigations', v.investigations], ['Ultrasound', v.ultrasound], ['Medications', v.medications], ['Assessment', v.assessment],
     ['Plan', v.plan], ['Next visit', v.next_visit]];
   view.innerHTML = bannerHtml(g.patient_id) + `<div class="card">${kvTable(pairs)}</div>
